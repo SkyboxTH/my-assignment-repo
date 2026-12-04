@@ -1,0 +1,68 @@
+# ระบบตรวจสอบสถานะเซิร์ฟเวอร์ (Server Status Monitor)
+
+ระบบสำหรับตรวจสอบสถานะการเชื่อมต่อของเซิร์ฟเวอร์ ประกอบด้วย Frontend (แสดงผลหน้าเว็บ) และ Backend (ตรวจสอบสถานะผ่าน API) ทำงานด้วย Docker Compose
+
+## สมาชิกผู้พัฒนา
+- นาย/นางสาว ชื่อ-นามสกุล (รหัสนักศึกษา xxxxxxxx)
+
+## โครงสร้างโปรเจกต์
+```
+.
+├── docker-compose.yml
+├── config/
+│   └── servers.json      # รายการเซิร์ฟเวอร์ที่ต้องการตรวจสอบ
+├── backend/
+│   ├── Dockerfile
+│   └── monitor.py        # API ตรวจสอบสถานะ (/status)
+├── frontend/
+│   ├── Dockerfile
+│   ├── app.py            # เว็บแอปแสดงผล
+│   └── templates/
+│       └── index.html
+└── images/               # ภาพผลการทดสอบ
+```
+
+## วิธีการติดตั้งและรันระบบ
+1. Clone repository นี้ไปยังเครื่องคอมพิวเตอร์ของคุณ
+   ```bash
+   git clone https://github.com/ชื่อผู้ใช้/ชื่อrepo.git
+   cd ชื่อrepo
+   ```
+2. ตั้งค่าเซิร์ฟเวอร์ที่ต้องการตรวจสอบใน `config/servers.json`
+   ```json
+   [
+       { "name": "Server 1", "host": "example.com", "port": 80 },
+       { "name": "Server 2", "host": "example.org", "port": 443 }
+   ]
+   ```
+3. รันคำสั่ง
+   ```bash
+   docker compose up --build -d
+   ```
+4. เปิดเบราว์เซอร์ที่ http://localhost:8080
+
+## การแก้ไขรายการเซิร์ฟเวอร์
+แก้ไฟล์ `config/servers.json` แล้วรีสตาร์ท Backend
+
+```bash
+docker compose restart backend
+```
+
+## การหยุดระบบ
+```bash
+docker compose down
+```
+
+## ผลการทดสอบการทำงาน
+
+### สถานะระบบตอนปกติ (Online)
+![สถานะ Online](images/online.png)
+
+### สถานะระบบตอนจำลองการล่ม (Offline)
+![สถานะ Offline](images/offline.png)
+
+## หลักการทำงาน
+1. ผู้ใช้เปิดหน้าเว็บที่ `localhost:8080` (Frontend)
+2. Frontend เรียก API `/status` ของ Backend
+3. Backend อ่านรายการเซิร์ฟเวอร์จาก `config/servers.json` แล้วลองเชื่อมต่อแต่ละตัว (timeout 3 วินาที)
+4. ผลลัพธ์ `Online` (สีเขียว) หรือ `Offline` (สีแดง) ถูกแสดงบนหน้าเว็บ
