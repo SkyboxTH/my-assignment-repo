@@ -60,7 +60,8 @@ docker compose down
 
 
 ### สถานะระบบตอนจำลองการล่ม (Offline)
-<img width="977" height="754" alt="dashboard-offline" src="https://github.com/user-attachments/assets/edec029f-5b07-4886-986c-686ef7197adb" />
+<img width="977" height="615" alt="dashboard-offline" src="https://github.com/user-attachments/assets/a1274d94-2a4c-4c1b-9042-c952f2d20cf5" />
+
 
 
 ## หลักการทำงาน
