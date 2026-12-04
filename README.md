@@ -3,7 +3,7 @@
 ระบบสำหรับตรวจสอบสถานะการเชื่อมต่อของเซิร์ฟเวอร์ ประกอบด้วย Frontend (แสดงผลหน้าเว็บ) และ Backend (ตรวจสอบสถานะผ่าน API) ทำงานด้วย Docker Compose
 
 ## สมาชิกผู้พัฒนา
-- นาย/นางสาว ชื่อ-นามสกุล (รหัสนักศึกษา xxxxxxxx)
+- นาย อภิสิทธิ์ ก้องเวหน (รหัสนักศึกษา 6714952016)
 
 ## โครงสร้างโปรเจกต์
 ```
@@ -56,10 +56,12 @@ docker compose down
 ## ผลการทดสอบการทำงาน
 
 ### สถานะระบบตอนปกติ (Online)
-![สถานะ Online](images/online.png)
+<img width="780" height="723" alt="dashboard-online" src="https://github.com/user-attachments/assets/78eb1b48-3cf6-4eba-9894-3e258023194f" />
+
 
 ### สถานะระบบตอนจำลองการล่ม (Offline)
-![สถานะ Offline](images/offline.png)
+<img width="977" height="754" alt="dashboard-offline" src="https://github.com/user-attachments/assets/edec029f-5b07-4886-986c-686ef7197adb" />
+
 
 ## หลักการทำงาน
 1. ผู้ใช้เปิดหน้าเว็บที่ `localhost:8080` (Frontend)
